@@ -102,6 +102,18 @@ export default function App() {
 
   return (
     <div className="page">
+      <nav className="eco-bar" aria-label="Open Data Series">
+        <span style={{ fontWeight: 700, fontFamily: "var(--font-mono)", fontSize: 11.5 }}>
+          OPEN DATA SERIES
+        </span>
+        <div className="eco-links">
+          <a href="https://davidlee1115.github.io/rebuttal-atlas/">RebuttalAtlas (18.5k ICLR)</a>
+          <a href="https://davidlee1115.github.io/price-radar/">PriceRadar (231 SaaS)</a>
+          <a href="https://davidlee1115.github.io/privacy-radar/" className="current">PrivacyRadar (216 Audits)</a>
+          <a href="https://github.com/DavidLee1115/indie-atlas" target="_blank" rel="noreferrer">Indie Atlas (3.8k)</a>
+        </div>
+      </nav>
+
       <header className="masthead">
         <div>
           <div className="kicker">GLOBAL SAAS & AI DEV TOOLS · PRIVACY & TRAINING CLAUSE AUDIT</div>
@@ -142,6 +154,14 @@ export default function App() {
           <div className="kpi-sub">{tx(`A/B 評級 ${data.stats.grade_a_or_b} 家 · D/F ${data.stats.grade_d_or_f} 家`, `Grade A/B: ${data.stats.grade_a_or_b} · D/F: ${data.stats.grade_d_or_f}`)}</div>
         </div>
       </section>
+
+      <div className="method-box">
+        <strong>{tx("審計口徑與可信度聲明：", "Methodology & Scope Disclaimer: ")}</strong>
+        {tx(
+          "本檔案庫嚴格依據 2026-11-29 抓取的各廠商公開 Privacy Policy 與 Terms of Service 原文進行評級（所有 D/F 高風險評級均經中度推理複核，避免將一般官網訪客條款誤判為 F 級）。企業版 DPA、獨立產品附加條款（如 Copilot Business / Enterprise）可能提供更嚴格的不訓練保障，採購前請點開每家附帶的原頁連結核對。",
+          "All grades strictly reflect public Privacy Policy & Terms of Service pages captured on 2026-11-29 (every D/F grade underwent a second-pass reasoning review to eliminate false positives on generic website-visitor terms). Enterprise DPAs and product-specific addenda (e.g., Copilot Business / Enterprise) may offer stricter no-training guarantees — always verify via the linked official URLs."
+        )}
+      </div>
 
       <div className="filters-bar">
         <input
